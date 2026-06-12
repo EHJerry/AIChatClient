@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- 渐变定义 -->
+  <defs>
+    <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 产品logo - 简洁的AI对话标识 -->
+  <g transform="translate(50, 50)">
+    <!-- 背景圆形 -->
+    <circle cx="50" cy="50" r="45" fill="url(#brandGradient)" />
+    
+    <!-- 对话气泡 -->
+    <path d="M 25 30 Q 25 20 35 20 L 65 20 Q 75 20 75 30 L 75 45 Q 75 55 65 55 L 45 55 L 35 65 L 38 55 L 35 55 Q 25 55 25 45 Z" fill="white" />
+    
+    <!-- AI文字 -->
+    <text x="50" y="42" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="url(#brandGradient)" text-anchor="middle">AI</text>
+    
+    <!-- 小装饰点 -->
+    <circle cx="70" cy="70" r="4" fill="white" opacity="0.8" />
+    <circle cx="30" cy="70" r="3" fill="white" opacity="0.6" />
+  </g>
+</svg>

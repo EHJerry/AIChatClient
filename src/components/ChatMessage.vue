@@ -3,6 +3,13 @@ import type { Message } from '../types'
 
 defineProps<{
   message: Message
+  botName?: string
+  userName?: string
+}>()
+
+const emit = defineEmits<{
+  (e: 'click-bot-avatar'): void
+  (e: 'click-user-avatar'): void
 }>()
 
 const isUrl = (str: string | undefined): boolean => {
@@ -13,17 +20,35 @@ const isUrl = (str: string | undefined): boolean => {
 
 <template>
   <div :class="['message', `message-${message.type}`]">
-    <div v-if="message.type === 'bot'" class="avatar">
-      <img v-if="isUrl(message.avatar)" :src="message.avatar" alt="Bot Avatar" class="avatar-img" />
-      <span v-else>{{ message.avatar || '🤖' }}</span>
+    <div 
+      v-if="message.type === 'bot'" 
+      class="avatar-container"
+    >
+      <span class="avatar-name">{{ botName || 'AI助手' }}</span>
+      <div 
+        class="avatar bot-avatar"
+        @click="emit('click-bot-avatar')"
+      >
+        <img v-if="isUrl(message.avatar)" :src="message.avatar" alt="Bot Avatar" class="avatar-img" />
+        <span v-else>{{ message.avatar || '🤖' }}</span>
+      </div>
     </div>
     <div class="message-content">
       <div class="message-text">{{ message.content }}</div>
       <div class="message-time">{{ message.timestamp }}</div>
     </div>
-    <div v-if="message.type === 'user'" class="avatar">
-      <img v-if="isUrl(message.avatar)" :src="message.avatar" alt="User Avatar" class="avatar-img" />
-      <span v-else>{{ message.avatar || '👤' }}</span>
+    <div 
+      v-if="message.type === 'user'" 
+      class="avatar-container"
+    >
+      <span class="avatar-name">{{ userName || '用户' }}</span>
+      <div 
+        class="avatar user-avatar"
+        @click="emit('click-user-avatar')"
+      >
+        <img v-if="isUrl(message.avatar)" :src="message.avatar" alt="User Avatar" class="avatar-img" />
+        <span v-else>{{ message.avatar || '👤' }}</span>
+      </div>
     </div>
   </div>
 </template>
@@ -31,8 +56,8 @@ const isUrl = (str: string | undefined): boolean => {
 <style scoped>
 .message {
   display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 8px;
+  margin-bottom: 16px;
   animation: slideIn 0.3s ease;
   width: 100%;
 }
@@ -56,6 +81,14 @@ const isUrl = (str: string | undefined): boolean => {
   }
 }
 
+.avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
 .avatar {
   width: 40px;
   height: 40px;
@@ -68,10 +101,26 @@ const isUrl = (str: string | undefined): boolean => {
   overflow: hidden;
 }
 
+.bot-avatar,
+.user-avatar {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.bot-avatar:hover,
+.user-avatar:hover {
+  transform: scale(1.05);
+}
+
 .avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.avatar-name {
+  font-size: 12px;
+  color: #666;
 }
 
 .message-user .avatar {
